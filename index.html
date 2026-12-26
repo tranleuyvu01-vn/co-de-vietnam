@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cờ Đế &amp; Cờ Đế Úp — Cờ Chiến Thuật Lịch Sử Việt Nam</title>
+  <meta name="description" content="Chơi Cờ Đế, Cờ Đế Úp và Cờ Đế Chấp trực tuyến miễn phí — môn cờ chiến thuật lịch sử Việt Nam với 7 chiến dịch lịch sử, bàn 9x10 và Đại Chiến 21x21." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://netlify.app" />
+  <meta property="og:title" content="Cờ Đế &amp; Cờ Đế Úp — Cờ Chiến Thuật Lịch Sử Việt Nam" />
+  <meta property="og:image" content="https://netlify.app" />
+  <link rel="icon" type="image/png" href="assets/og-preview.png" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="title-row">
+      <svg class="vn-flag" viewBox="0 0 30 20" aria-label="Quốc kỳ Việt Nam" role="img">
+        <rect width="30" height="20" rx="2" fill="#da251d" />
+        <polygon points="15,4 16.76,9.42 22.46,9.42 17.85,12.77 19.61,18.19 15,14.84 10.39,18.19 12.15,12.77 7.54,9.42 13.24,9.42" fill="#ffff00" />
+      </svg>
+      <h1>Cờ Đế</h1>
+      <svg class="vn-flag" viewBox="0 0 30 20" aria-label="Quốc kỳ Việt Nam" role="img">
+        <rect width="30" height="20" rx="2" fill="#da251d" />
+        <polygon points="15,4 16.76,9.42 22.46,9.42 17.85,12.77 19.61,18.19 15,14.84 10.39,18.19 12.15,12.77 7.54,9.42 13.24,9.42" fill="#ffff00" />
+      </svg>
+    </div>
+    <p id="subtitle-text" class="subtitle">Phòng tuyến sông Như Nguyệt — Đại Việt (Đỏ · Nôm) đối đầu Tống (Xanh · Hán)</p>
+  </header>
+
+  <section class="hud">
+    <div id="card-top" class="elo-card theme-blue">
+      <span id="faction-top" class="faction">Tống (Chữ Hán)</span>
+      <strong id="elo-top">Ván: 1500 Elo</strong>
+      <small id="citadel-top">Hồ sơ: 500 · Thành: 4/4</small>
+    </div>
+
+    <div class="status-box">
+      <div id="turn-badge" class="turn-badge theme-blue">Lượt: Tống · Máy</div>
+      <div id="game-message" class="game-message">Đại Việt – Tống · Cờ Đế thường · Tống đi trước.</div>
+      <div class="controls-row">
+        <select id="battle-select" aria-label="Chọn trận chiến">
+          <option value="daiviet_tong" selected>Trận: Đại Việt – Tống</option>
+          <option value="daiviet_nguyenmong">Trận: Đại Việt – Nguyên Mông</option>
+          <option value="daiviet_thanh">Trận: Đại Việt – Thanh</option>
+          <option value="minh_thanh">Trận: Minh – Thanh</option>
+          <option value="bothai_duong">Trận: Bột Hải – Đường</option>
+          <option value="daiviet_champa">Trận: Đại Việt – Chăm Pa</option>
+          <option value="kim_lieu">Trận: Kim – Liêu</option>
+        </select>
+        <select id="board-size-select" aria-label="Kích thước bàn cờ">
+          <option value="9x10" selected>Bàn: 9×10 (Chuẩn)</option>
+          <option value="21x21">Bàn: 21×21 (Đại Chiến)</option>
+        </select>
+        <select id="variant-select" aria-label="Thể loại cờ">
+          <option value="standard" selected>Cờ Đế thường</option>
+          <option value="mystery">Cờ Đế Úp</option>
+          <option value="handicap_top">Cờ Đế Chấp · Phe trên phong cấp hết</option>
+          <option value="handicap_bot">Cờ Đế Chấp · Phe dưới phong cấp hết</option>
+        </select>
+      </div>
+      <div class="controls-row">
+        <select id="mode-select" aria-label="Chế độ chơi">
+          <option value="bot" selected>Đấu AI · Cầm Đại Việt</option>
+          <option value="top">Đấu AI · Cầm Tống</option>
+          <option value="pvp">Đánh 2 người</option>
+        </select>
+        <select id="level-select" aria-label="Độ khó máy">
+          <option value="easy">AI: Dễ</option>
+          <option value="medium" selected>AI: Vừa</option>
+          <option value="hard">AI: Khó</option>
+        </select>
+        <button id="sound-btn" type="button">Âm thanh: Bật</button>
+        <button id="music-btn" type="button">Nhạc: Tắt</button>
+        <button id="next-track-btn" type="button" title="Chuyển bài tiếp theo">⏭</button>
+        <button id="undo-btn" type="button">Đi lại</button>
+        <button id="flip-btn" type="button">Xoay bàn</button>
+        <button id="reset-btn" type="button">Ván mới</button>
+      </div>
+      <div id="music-now-playing" class="music-bar">Nhạc nền: Đang tắt</div>
+    </div>
+
+    <div id="card-bot" class="elo-card theme-red">
+      <span id="faction-bot" class="faction">Đại Việt (Chữ Nôm)</span>
+      <strong id="elo-bot">Ván: 1500 Elo</strong>
+      <small id="citadel-bot">Hồ sơ: 500 · Thành: 4/4</small>
+    </div>
+  </section>
+
+  <section class="arena">
+    <aside class="scenery-banner outer-left" aria-label="Lũy tre làng Việt Nam">
+      <img id="scenery-left" src="assets/luy-tre-viet-nam.jpg" alt="Lũy tre làng Việt Nam" />
+      <div class="hero-caption">
+        <strong>Lũy Tre Việt Nam</strong>
+        <span>Bất khuất · Hồn quê Việt</span>
+      </div>
+    </aside>
+
+    <aside class="hero-banner left" aria-label="Danh nhân phe dưới">
+      <img id="img-left" src="assets/ly-thuong-kiet.jpg" alt="Lý Thường Kiệt" />
+      <div class="hero-caption">
+        <strong id="hero-left-name">Lý Thường Kiệt</strong>
+        <span id="hero-left-title">Phòng tuyến Như Nguyệt</span>
+      </div>
+    </aside>
+
+    <section id="board-wrap" class="board-wrap">
+      <div id="board" class="board" aria-label="Bàn cờ Cờ Đế"></div>
+    </section>
+
+    <aside class="hero-banner right" aria-label="Danh nhân phe trên">
+      <img id="img-right" src="assets/nhac-phi.jpg" alt="Nhạc Phi" />
+      <div class="hero-caption">
+        <strong id="hero-right-name">Nhạc Phi</strong>
+        <span id="hero-right-title">Tinh Trung Báo Quốc · Đại Tống</span>
+      </div>
+    </aside>
+
+    <aside class="scenery-banner outer-right" aria-label="Quốc kỳ Việt Nam">
+      <img id="scenery-right" src="assets/co-to-quoc-viet-nam.jpg" alt="Cờ Đỏ Sao Vàng Việt Nam" />
+      <div class="hero-caption">
+        <strong>Cờ Đỏ Sao Vàng</strong>
+        <span>Non sông 4000 năm</span>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="inspector" class="inspector">
+    Rê chuột hoặc chọn quân cờ để xem tên quốc ngữ, chữ cổ và quy tắc di chuyển.
+  </footer>
+
+  <section class="inspector" aria-label="Tóm tắt luật chơi Cờ Đế">
+    <strong>Luật nhanh Cờ Đế:</strong> Chiếu bí <strong>Đế</strong> hoặc đẩy Elo trong ván của đối thủ xuống dưới <strong>0</strong> để thắng. Quân thường đi tới ô <strong>Thành</strong> phe mình được <strong>nhập Thành</strong> đồn trú; quân thường bị bắt được <strong>thả lại</strong> ở lượt sau; quân qua sông tự <strong>phong cấp</strong> ghép bộ thủ tăng sức mạnh.
+  </section>
+</main>
+
+<script src="src/rules.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
